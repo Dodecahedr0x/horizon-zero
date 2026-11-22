@@ -4,12 +4,12 @@ import catalog from "../../content/catalog.json";
 // inject that URL via fromService: host is the private-network name, and static
 // sites are not on that network. Unset in production means same-origin, which
 // is only right if the page is served by the game itself. Dev defaults to the
-// Node server that serves /assets.
+// game Vite server, which serves the game and /assets.
 const configured = import.meta.env.VITE_WEB_ORIGIN;
 const origin = (typeof configured === "string" && configured.trim()
   ? configured.trim()
   : import.meta.env.DEV
-    ? "http://127.0.0.1:4715"
+    ? "http://localhost:4710"
     : ""
 ).replace(/\/$/, "");
 
